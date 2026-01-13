@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Vecinita | Crepas & Minis con Amor</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Dancing+Script:wght@600;700&family=Comfortaa:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #f8d7da;
+            --warm-cream: #fffaf0;
+            --coffee-brown: #6f4e37;
+            --pastel-rose: #e8a0bf;
+            --text-dark: #4a4a4a;
+            --white: #ffffff;
+            --soft-shadow: 0 8px 30px rgba(0,0,0,0.05 );
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--warm-cream);
+            color: var(--text-dark);
+            font-family: 'Quicksand', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Comfortaa', sans-serif; font-weight: 700; }
+        .handwritten { font-family: 'Dancing Script', cursive; color: var(--pastel-rose); font-size: 1.8rem; }
+
+        /* Waffles Animados */
+        .waffle-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; overflow: hidden; }
+        .floating-waffle { position: absolute; font-size: 2rem; opacity: 0.2; animation: float 15s linear infinite; color: #d2691e; }
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.2; }
+            90% { opacity: 0.2; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        header {
+            background: linear-gradient(rgba(255,250,240,0.6), rgba(255,250,240,0.8)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80' );
+            background-size: cover; background-position: center; height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 1rem;
+        }
+
+        header h1 { font-size: 4.5rem; color: var(--coffee-brown); margin-bottom: 0.5rem; }
+        .tagline { font-size: 1.4rem; color: var(--text-dark); font-weight: 300; letter-spacing: 2px; margin-bottom: 1.5rem; }
+
+        nav {
+            background: var(--white); padding: 1.2rem; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; box-shadow: var(--soft-shadow);
+        }
+
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.8rem; transition: 0.3s; padding: 0.5rem 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+        nav a:hover { color: var(--pastel-rose); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 5rem 1.5rem; position: relative; z-index: 1; }
+        .section-title { text-align: center; margin-bottom: 4rem; font-size: 2.8rem; color: var(--coffee-brown); position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--soft-pink); margin: 15px auto; border-radius: 2px; }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin-bottom: 5rem; }
+        .menu-category { background: var(--white); padding: 2rem; border-radius: 20px; box-shadow: var(--soft-shadow); transition: 0.3s; }
+        .menu-category:hover { transform: translateY(-5px); }
+        .menu-category h3 { color: var(--coffee-brown); margin-bottom: 1.5rem; font-size: 1.6rem; text-align: center; border-bottom: 2px solid var(--soft-pink); padding-bottom: 0.5rem; }
+
+        .menu-item { margin-bottom: 1.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid #fcfcfc; }
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; }
+        .item-name { font-weight: 700; font-size: 1.05rem; color: var(--text-dark); text-transform: uppercase; }
+        .item-desc { font-size: 0.85rem; color: #777; display: block; margin-top: 2px; line-height: 1.4; }
+
+        .menu-image { width: 100%; height: 180px; object-fit: cover; border-radius: 15px; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .info-card { background: var(--white); padding: 2.5rem 1.5rem; text-align: center; border-radius: 20px; box-shadow: var(--soft-shadow); }
+        .info-card i { font-size: 2.2rem; color: var(--soft-pink); margin-bottom: 1.2rem; }
+        .info-card h4 { margin-bottom: 0.8rem; font-size: 1.4rem; color: var(--coffee-brown); }
+
+        .btn { display: inline-block; padding: 0.9rem 2.2rem; text-decoration: none; font-weight: 700; transition: 0.3s; margin: 0.5rem; border-radius: 50px; font-family: 'Comfortaa', sans-serif; font-size: 0.9rem; }
+        .btn-primary { background: var(--pastel-rose); color: var(--white); }
+        .btn-primary:hover { background: var(--coffee-brown); transform: scale(1.05); }
+        .btn-outline { border: 2px solid var(--pastel-rose); color: var(--pastel-rose); }
+        .btn-outline:hover { background: var(--soft-pink); color: var(--coffee-brown); }
+
+        .extras-list { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 1rem; }
+        .extra-tag { background: var(--warm-cream); padding: 0.4rem 1rem; border-radius: 15px; font-size: 0.85rem; color: var(--coffee-brown); border: 1px solid var(--soft-pink); }
+
+        footer { background: var(--white); color: var(--text-dark); text-align: center; padding: 4rem 1rem; margin-top: 5rem; border-top: 1px solid #f0f0f0; position: relative; z-index: 1; }
+        .social-links a { color: var(--coffee-brown); font-size: 1.4rem; margin: 0 1rem; transition: 0.3s; }
+        .social-links a:hover { color: var(--pastel-rose); }
+
+        @media (max-width: 768px) { header h1 { font-size: 2.8rem; } .section-title { font-size: 2rem; } nav { gap: 0.8rem; padding: 0.8rem; } nav a { font-size: 0.75rem; padding: 0.4rem 0.6rem; } }
+    </style>
+</head>
+<body>
+    <div class="waffle-container" id="waffle-container"></div>
+
+    <header id="inicio">
+        <p class="handwritten">Hecho con amor para ti...</p>
+        <h1>La Vecinita</h1>
+        <p class="tagline">CREPAS & MINIS ARTESANALES</p>
+        <div style="margin-top: 1.5rem;">
+            <a href="#menu" class="btn btn-primary">Ver Menú</a>
+            <a href="tel:5586705917" class="btn btn-outline">Llamar Ahora</a>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#menu">Crepas</a>
+        <a href="#minis">Minis</a>
+        <a href="#donitas">Donitas</a>
+        <a href="#bases">Bases</a>
+        <a href="#extras">Extras</a>
+        <a href="#snacks">Snacks</a>
+        <a href="#bebidas">Bebidas</a>
+        <a href="#ubicacion">Ubicación</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- SECCIÓN CREPAS -->
+        <section id="menu">
+            <h2 class="section-title">Nuestras Crepas</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=500&q=80" alt="Crepa Dulce" class="menu-image">
+                    <h3>Dulces Tentaciones</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Nutelita</span></div><span class="item-desc">Base de Nutella acompañada de fresa y plátano.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Fresilly</span></div><span class="item-desc">Base de Nutella acompañada de fresa, chantilly y chocolate líquido Hershey’s.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Meme</span></div><span class="item-desc">Base de mermelada acompañada de fresa y chocolate líquido Hershey’s.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Duraznita</span></div><span class="item-desc">Base de duraznos en almíbar y trocitos de galletas marías bañados con Lechera.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Bananaicee</span></div><span class="item-desc">Base de nutella acompañada de plátano, helado de vainilla y Lechera.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Yopli</span></div><span class="item-desc">Base de cajeta acompañada con fresa y nuez.</span></div>
+                    <p style="font-size: 0.75rem; color: var(--pastel-rose ); text-align: center; margin-top: 1rem; font-style: italic;">*Todas nuestras crepas dulces incluyen queso Philadelphia</p>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=80" alt="Crepa Salada" class="menu-image">
+                    <h3>Crepas Saladas</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Crepizza</span></div><span class="item-desc">Base salsa de tomate acompañada de pepperonis y queso manchego.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Champy</span></div><span class="item-desc">Base salsa de tomate acompañada con queso manchego y champiñones.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Hawaiana</span></div><span class="item-desc">Base salsa de tomate acompañada con queso manchego, jamón y piña.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Tres Quesos</span></div><span class="item-desc">Base salsa de tomate acompañada de queso Philadelphia, manchego y oaxaca.</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN MINI HOTCAKES -->
+        <section id="minis">
+            <h2 class="section-title">Mini Hotcakes</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=500&q=80" alt="Mini Hotcakes" class="menu-image">
+                    <h3>Especialidades</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Cupido</span></div><span class="item-desc">Preparados con chantilly acompañados con fresas y chispas.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Cukis</span></div><span class="item-desc">Bañados en lechera acompañados con fresas y helado de cookies and cream.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Sadulla</span></div><span class="item-desc">Bañados en lechera y chantilly acompañados con fresas y durazno.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Nutella Icee</span></div><span class="item-desc">Preparados con Nutella acompañados plátano y helado de vainilla.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Chocomeme</span></div><span class="item-desc">Preparados con mermelada y chocolate líquido Hershey's acompañados con fresa.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Americanos</span></div><span class="item-desc">Bañados con miel maple acompañados con un trocito de mantequilla.</span></div>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1590137876181-2a5a7e340308?auto=format&fit=crop&w=500&q=80" alt="Opciones" class="menu-image">
+                    <h3>Opciones de Orden</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">1/2 Orden</span></div><span class="item-desc">Incluye 13 piezas y un toping dulce.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Orden Completa</span></div><span class="item-desc">Incluye 25 piezas y un toping dulce.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Orden Doble</span></div><span class="item-desc">Incluye 50 piezas y un toping dulce.</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DONITAS -->
+        <section id="donitas">
+            <h2 class="section-title">Donitas</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80" alt="Donitas con Toping" class="menu-image">
+                    <h3>Con Toping (Orden de 7 )</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Luna</span></div><span class="item-desc">Toping de nutella y lunetas.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Peach</span></div><span class="item-desc">Toping de lechera y durazno.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Lupis</span></div><span class="item-desc">Toping de lechera y fruit loops.</span></div>
+                </div>
+                <div class="menu-category">
+                    <img src alt="Donitas Rellenas" class="menu-image">
+                    <h3>Rellenas (Orden de 6 )</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Nunu</span></div><span class="item-desc">Rellenas de cajeta y nuez.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Zarzi</span></div><span class="item-desc">Rellenas de zarzamora con toping de azúcar glass.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Bombon</span></div><span class="item-desc">Rellenas de chocolate Hersheys y bombones.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Dolly</span></div><span class="item-desc">Rellenas de chantilly y fresas.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Donut</span></div><span class="item-desc">Rellenas de nutella y plátano.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Nutsa</span></div><span class="item-desc">Rellenas de nutella y fresa.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Nully</span></div><span class="item-desc">Rellenas de chantilly y nutella.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Yin Yang</span></div><span class="item-desc">Rellenas de chantilly y galleta oreo.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Mar</span></div><span class="item-desc">Rellenas de galleta maría y cajeta.</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN BASES Y BROCHETAS -->
+        <section id="bases">
+            <h2 class="section-title">Arma tu Antojo</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=500&q=80" alt="Bases" class="menu-image">
+                    <h3>Elige tu Base</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Crepa Dulce</span></div><span class="item-desc">Incluye queso Philadelphia.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Crepa Salada</span></div><span class="item-desc">Incluye salsa de tomate.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Mini Hotcakes</span></div><span class="item-desc">Incluye 25 minihotcakes y un toping dulce.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Mini Waffles</span></div><span class="item-desc">Incluye 3 miniwaffles y un toping dulce.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Mini Donas</span></div><span class="item-desc">Incluye 7 minidonitas y un toping dulce.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Waffle Grande</span></div><span class="item-desc">Incluye 1 waffle grande y un toping dulce.</span></div>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1598214886806-c87b84b7078b?auto=format&fit=crop&w=500&q=80" alt="Brochetas" class="menu-image">
+                    <h3>Brochetas</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Brocheta Mini Hotcakes</span></div><span class="item-desc">6 piezas y dos frutas a elegir.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Brocheta Grande Hotcakes</span></div><span class="item-desc">13 piezas y un toping dulce.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Brocheta Minidonas</span></div><span class="item-desc">4 piezas y una fruta a elegir.</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN EXTRAS -->
+        <section id="extras">
+            <h2 class="section-title">Extras & Personalización</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <h3>Topings Dulces</h3>
+                    <div class="extras-list">
+                        <span class="extra-tag">Nutella</span><span class="extra-tag">Lechera</span><span class="extra-tag">Cajeta</span>
+                        <span class="extra-tag">Chantilly</span><span class="extra-tag">Maple</span><span class="extra-tag">Chocolate Hershey’s</span>
+                        <span class="extra-tag">Mermelada Fresa/Zarza</span><span class="extra-tag">Azúcar Glass</span><span class="extra-tag">Grillotas</span>
+                        <span class="extra-tag">Galleta María</span><span class="extra-tag">Frutti Loops</span><span class="extra-tag">Galleta Oreo</span>
+                        <span class="extra-tag">Choco-Krispis</span><span class="extra-tag">Lunetas</span><span class="extra-tag">Nuez</span><span class="extra-tag">Bombones</span>
+                    </div>
+                    <h3 style="margin-top: 2rem;">Topings Salados</h3>
+                    <div class="extras-list">
+                        <span class="extra-tag">Queso Philadelphia</span><span class="extra-tag">Queso Manchego</span><span class="extra-tag">Queso Oaxaca</span>
+                        <span class="extra-tag">Salsa de Tomate</span><span class="extra-tag">Champiñones</span><span class="extra-tag">Jamón</span>
+                        <span class="extra-tag">Salchicha</span><span class="extra-tag">Pepperonis</span>
+                    </div>
+                </div>
+                <div class="menu-category">
+                    <h3>Fruta Fresca</h3>
+                    <div class="extras-list">
+                        <span class="extra-tag">Fresa</span><span class="extra-tag">Plátano</span><span class="extra-tag">Durazno</span>
+                        <span class="extra-tag">Kiwi</span><span class="extra-tag">Uva</span><span class="extra-tag">Piña</span><span class="extra-tag">Cereza</span>
+                    </div>
+                    <h3 style="margin-top: 2rem;">Helados</h3>
+                    <div class="extras-list">
+                        <span class="extra-tag">Fresa</span><span class="extra-tag">Vainilla</span><span class="extra-tag">Chocolate</span><span class="extra-tag">Cookies & Cream</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN SNACKS -->
+        <section id="snacks">
+            <h2 class="section-title">Salados & Snacks</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1573082818143-24112456278a?auto=format&fit=crop&w=500&q=80" alt="Snacks" class="menu-image">
+                    <h3>Populares</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Sopa Maruchan</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Oreo Fritas</span></div><span class="item-desc">Acompañadas con helado.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Papas a la Francesa</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Banderilla Clásica</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Banderilla con Papas</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Banderilla con Queso Manchego</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Banderilla de Queso Manchego</span></div></div>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=500&q=80" alt="Postres" class="menu-image">
+                    <h3>Más Antojos</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Plátanos Capeados</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Plátanos Fritos</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Fresas con Crema</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Duraznos con Crema</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Mini Banderillas</span></div><span class="item-desc">Orden de 4 piezas.</span></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Pay de Limón</span></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN BEBIDAS -->
+        <section id="bebidas">
+            <h2 class="section-title">Malteadas</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80" alt="Malteadas" class="menu-image">
+                    <h3>Sabores Cremosos</h3>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Chocolate</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Vainilla</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Fresa</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Oreo</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Café</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Moka</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Nutella</span></div></div>
+                    <div class="menu-item"><div class="item-header"><span class="item-name">Rompope</span></div></div>
+                    <p style="font-size: 0.75rem; color: #888; text-align: center; margin-top: 1rem;">*La leche deslactosada tiene un costo extra.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- UBICACIÓN Y CONTACTO -->
+        <section id="ubicacion" style="margin-top: 5rem;">
+            <h2 class="section-title">Visítanos</h2>
+            <div class="info-grid">
+                <div class="info-card"><i class="fas fa-heart"></i><h4>Ubicación</h4><p>Calle Naucalpan, El Cegor Polígono IV, Ecatepec de Morelos.</p><a href="https://www.google.com/maps/search/?api=1&query=Calle+Naucalpan,+El+Cegor+Poligono+IV,+Ecatepec+de+Morelos" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem;">Cómo llegar</a></div>
+                <div class="info-card"><i class="fas fa-comment-dots"></i><h4>Pedidos</h4><p>Llama o envía mensaje:</p><p style="font-size: 1.4rem; color: var(--coffee-brown );"><strong>55 8670 5917</strong></p><a href="tel:5586705917" class="btn btn-primary" style="margin-top: 1.5rem;">Llamar</a></div>
+                <div class="info-card"><i class="fas fa-clock"></i><h4>Horarios</h4><p>Jueves: 5:00 PM – 9:00 PM</p><p>Vie - Sáb: 5:30 PM – 10:00 PM</p><p>Lun-Mié & Dom: Cerrado</p></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.instagram.com/LAVECINITA.MX" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="handwritten" style="font-size: 2rem; margin-bottom: 1rem;">La Vecinita</p>
+        <p style="font-size: 0.9rem; color: #888;">© 2026 Crepas & Minis Artesanales. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function createWaffles( ) {
+            const container = document.getElementById('waffle-container');
+            const waffleCount = 15;
+            for (let i = 0; i < waffleCount; i++) {
+                const waffle = document.createElement('i');
+                waffle.className = 'fas fa-stroopwafel floating-waffle';
+                waffle.style.left = Math.random() * 100 + 'vw';
+                waffle.style.animationDelay = Math.random() * 15 + 's';
+                const size = Math.random() * (2.5 - 1) + 1;
+                waffle.style.fontSize = size + 'rem';
+                waffle.style.animationDuration = Math.random() * (20 - 10) + 10 + 's';
+                container.appendChild(waffle);
+            }
+        }
+        createWaffles();
+    </script>
+</body>
+</html>
